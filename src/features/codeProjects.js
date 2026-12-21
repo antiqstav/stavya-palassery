@@ -3,6 +3,8 @@
 export const codeProjects = [
   {
     name: 'HFT Simulator',
+    ticker: 'HFT',
+    metric: '39K MSG/S',
     tagline: 'A Java limit order book, matching engine, and market-making simulator.',
     points: [
       'Limit order book with price-time priority and an order index, replaying ~39,000 messages a second',
@@ -15,6 +17,8 @@ export const codeProjects = [
   },
   {
     name: 'Notra',
+    ticker: 'NTRA',
+    metric: 'LOCAL AI',
     tagline: 'A 100% local macOS AI study app with hybrid search and page-linked results from uploaded notes.',
     points: [
       'Hybrid keyword and semantic vector search with AI reranking and live-streamed tutor answers',
@@ -26,6 +30,8 @@ export const codeProjects = [
   },
   {
     name: 'Tavs',
+    ticker: 'TAVS',
+    metric: 'X86-64 JIT',
     tagline: 'A statically typed C++20 programming language, bytecode VM, and JIT runtime for financial computing.',
     points: [
       'Optimizing bytecode compiler, binary verifier, mark-and-sweep GC VM, and in-memory x86-64 W^X JIT',

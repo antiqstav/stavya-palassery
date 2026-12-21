@@ -30,6 +30,31 @@
 .live-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 3px rgba(63, 185, 80, .2); animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(63, 185, 80, 0); } }
 
+/* ---------- wall street ticker tape ---------- */
+.ticker-tape {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+}
+.tape-track { display: flex; width: max-content; animation: tape-scroll 34s linear infinite; }
+.ticker-tape:hover .tape-track { animation-play-state: paused; }
+.tape-group { display: flex; align-items: center; }
+.tape-item { display: inline-flex; align-items: center; gap: .45rem; padding: .36rem 1.15rem; border-right: 1px solid var(--line); }
+.tape-sym { color: var(--signal); font-weight: 600; }
+.tape-detail { color: var(--muted); }
+.tape-badge { font-weight: 500; }
+.tape-badge.up { color: var(--up); }
+.tape-badge.gold { color: var(--gold); }
+.tape-badge.info { color: var(--info); }
+@keyframes tape-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 main { flex: 1; padding-block: 2.5rem 4rem; }
 
 /* ---------- status bar (footer) ---------- */
@@ -78,6 +103,7 @@ main { flex: 1; padding-block: 2.5rem 4rem; }
 .tagline { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin: 0 0 1.1rem; font-family: var(--font-mono); font-size: .88rem; letter-spacing: .04em; color: var(--ink); }
 .tagline span { padding: .15rem .5rem; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); }
 .tagline span:first-child { border-color: rgba(240, 53, 63, .5); color: var(--signal); }
+.tagline .tag-live { display: inline-flex; align-items: center; gap: .45rem; border-color: rgba(63, 185, 80, .45); color: var(--up); }
 .hero-links { margin-top: 1.25rem; }
 .hero-cta { margin-top: .65rem; }
 
@@ -142,7 +168,7 @@ main { flex: 1; padding-block: 2.5rem 4rem; }
 .card:hover .card-go { color: var(--signal); }
 
 /* ---------- sections ---------- */
-.section { margin-top: 3.5rem; scroll-margin-top: 4.5rem; }
+.section { margin-top: 3.5rem; scroll-margin-top: 6.5rem; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line-strong); }
 .section-head h2 { margin: 0; font-family: var(--font-mono); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
 .section-head h2::before { content: '■ '; color: var(--signal); }
@@ -154,6 +180,7 @@ main { flex: 1; padding-block: 2.5rem 4rem; }
 .kv > div:last-child { border-bottom: 0; }
 .kv dt { color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
 .kv dd { margin: 0; color: var(--ink); }
+.kv dd.kv-live { color: var(--up); }
 
 
 /* ---------- contact line and closing call to action ---------- */
@@ -184,6 +211,9 @@ main { flex: 1; padding-block: 2.5rem 4rem; }
 .code-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1rem; }
 .code-card { display: grid; align-content: start; gap: .65rem; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; }
 .code-card h3 { margin: 0; font-family: var(--font-mono); font-size: 1rem; letter-spacing: .02em; color: #f2f6fa; }
+.code-title { display: flex; align-items: baseline; gap: .5rem; min-width: 0; }
+.code-title .sym { font-size: .78rem; padding: .05rem .35rem; border: 1px solid rgba(240, 53, 63, .45); border-radius: 2px; background: rgba(240, 53, 63, .08); }
+.quote-metric { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; padding: .12rem .45rem; border-radius: 2px; background: rgba(63, 185, 80, .12); color: var(--up); white-space: nowrap; }
 .award { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; padding: .12rem .45rem; border-radius: 2px; background: rgba(255, 204, 0, .12); color: var(--gold); white-space: nowrap; }
 .code-tagline { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .code-more summary {
@@ -485,6 +515,8 @@ input[type='text']:focus, input[type='email']:focus, textarea:focus { border-col
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  .ticker-tape { overflow-x: auto; }
+  .tape-group[aria-hidden='true'] { display: none; }
 }
 
 /* page change: the new page fades in and settles up a few pixels */

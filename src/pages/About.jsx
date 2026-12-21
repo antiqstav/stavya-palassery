@@ -14,22 +14,26 @@ export default function About() {
           <h1 className="page-title">About</h1>
           <p>
             I'm Stavya Palassery, a Computer Science freshman at the{' '}
-            <span className="highlight">University of Southern California</span>, minoring in finance. Fight On! I grew up in
-            Houston, Texas, and I'm into full-stack development, finance and quantitative analysis, Laufey,
-            and playing the violin.
+            <span className="highlight">University of Southern California</span> (Class of 2030), minoring in Business
+            Finance. Fight On! I grew up in Houston, Texas, and I'm into systems engineering, quantitative finance,
+            full-stack development, Laufey, and playing the violin.
           </p>
           <p>
-            I mostly write Python, Java, C++, JavaScript, and C, and I've built with React, Flask,
-            scikit-learn, and OpenAI's Whisper. I'm an AWS Certified Cloud Practitioner. As a technology
-            intern at Zentech, I moved hundreds of gigabytes of employee data to Azure Blob Storage and set up
-            about 20 Docker environments, replacing a multi-hour ticket process with self-service access.
+            I mostly write Python, Java, C++, TypeScript, JavaScript, and C, and I've built with React, FastAPI,
+            Flask, Electron, PostgreSQL/pgvector, scikit-learn, and OpenAI's Whisper. I hold certifications in AWS,
+            Microsoft Azure, and CompTIA Network+. As a technology intern at Zentech, I moved hundreds of gigabytes of
+            employee data to Azure Blob Storage and set up about 20 Docker environments, replacing a multi-hour ticket
+            process with self-service access.
           </p>
           <p>
-            Right now I'm building a high-frequency trading simulator in Java to learn how algorithmic trading
-            really works. It rebuilds a limit order book from real LOBSTER market data, checks itself against
-            exchange snapshots, and tests how queue position and latency change a market maker's results. You
-            can <Link to="/features/hft-simulator">try it in your browser</Link> or read the
-            code <a href="https://github.com/antiqstav/hft-simulator" target="_blank" rel="noopener noreferrer">on GitHub</a>.
+            Lately I've been focused on three main builds:{' '}
+            <a href="https://github.com/antiqstav/hft-simulator" target="_blank" rel="noopener noreferrer">HFT Simulator</a>{' '}
+            (a Java limit order book and latency-aware market-making simulator you can{' '}
+            <Link to="/features/hft-simulator">try in your browser</Link>),{' '}
+            <a href="https://github.com/antiqstav/notra" target="_blank" rel="noopener noreferrer">Notra</a>{' '}
+            (a 100% local macOS AI study app with hybrid search and Apple Vision OCR), and{' '}
+            <a href="https://github.com/antiqstav/tavs" target="_blank" rel="noopener noreferrer">Tavs</a>{' '}
+            (a statically typed C++20 financial computing language with a bytecode VM and x86-64 JIT runtime).
           </p>
           <p>
             Outside of class, I led the vision subteam on my FRC robotics team, founded my high school's ACSL

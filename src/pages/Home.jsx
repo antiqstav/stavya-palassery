@@ -16,9 +16,9 @@ export default function Home() {
           <p className="eyebrow">whoami</p>
           <h1>Stavya Palassery</h1>
           <p className="tagline">
-            <span>CS @ USC</span>
-            <span>Minor in finance</span>
-            <span>Full-stack · quant · robotics</span>
+            <span>USC CS &apos;30</span>
+            <span>Business Finance minor</span>
+            <span className="tag-live"><span className="live-dot" aria-hidden="true" />Summer 2027 internships</span>
           </p>
           <div className="actions hero-links">
             <a href={RESUME_URL} className="btn" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
@@ -35,7 +35,7 @@ export default function Home() {
 
         <aside className="term-panel hero-about" aria-labelledby="home-about">
           <div className="panel-head">
-            <span id="home-about"><b>ABOUT</b> · PROFILE</span>
+            <span id="home-about"><b>$STAV</b> · PROFILE</span>
             <Link to="/about">More about me →</Link>
           </div>
           <div className="hero-about-body">
@@ -43,22 +43,20 @@ export default function Home() {
               <img src="/avatar.jpg" alt="Photo of Stavya Palassery" width="92" height="92" decoding="async" fetchPriority="high" />
               <div>
                 <p>
-                  I'm a Computer Science freshman at the <span className="highlight">University of Southern California</span>,
-                  minoring in finance. I grew up in Houston, Texas, and I'm into full-stack development, quantitative
-                  finance, Laufey, and playing the violin.
-                </p>
-                <p>
-                  I like building things you can watch work: trading simulators, robot controllers, and audio tools
-                  that run right in the browser.
+                  Grew up in Houston, Texas. I build systems you can watch work — trading engines, local AI
+                  tools, compilers, and robot controllers — and outside of code I play the violin and listen
+                  to Laufey.
                 </p>
               </div>
             </div>
             <dl className="kv">
               <div><dt>School</dt><dd>University of Southern California</dd></div>
               <div><dt>Major</dt><dd>BS Computer Science, minoring in Business Finance</dd></div>
+              <div><dt>Class</dt><dd>Expected May 2030</dd></div>
+              <div><dt>Status</dt><dd className="kv-live">Open to Summer 2027 SWE / Quant internships</dd></div>
               <div><dt>Based</dt><dd>Los Angeles, from Houston</dd></div>
               <div><dt>Certs</dt><dd>AWS, Microsoft Azure, CompTIA Network+</dd></div>
-              <div><dt>Languages</dt><dd>Python, Java, C++, JS, C</dd></div>
+              <div><dt>Languages</dt><dd>Python, Java, C++, TS, JS, C</dd></div>
             </dl>
           </div>
         </aside>

@@ -12,8 +12,8 @@
   --line-strong: #2e3c4b; /* panel borders */
 
   --ink: #dbe4ec;         /* main text */
-  --muted: #8a9aab;       /* secondary text */
-  --dim: #5b6a7a;         /* tertiary text, gridlines */
+  --muted: #98a9ba;       /* secondary text */
+  --dim: #75879a;         /* tertiary text, gridlines (AA-readable on dark panels) */
 
   --signal: #f0353f;      /* cardinal red: brand, active, highlights */
   --signal-ink: #06080b;  /* text on cardinal */

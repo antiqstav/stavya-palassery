@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { features } from '../features/index.js'
-import { RESUME_URL } from '../links.js'
+import { RESUME_URL, TICKER_ITEMS } from '../links.js'
 
 // Pressing a tab's number key opens it (see useNumberKeys below).
 const links = [
@@ -75,6 +75,28 @@ function Clock() {
   )
 }
 
+function TickerTape() {
+  const track = (hidden) => (
+    <div className="tape-group" aria-hidden={hidden || undefined}>
+      {TICKER_ITEMS.map((item) => (
+        <span key={item.sym} className="tape-item">
+          <strong className="tape-sym">{item.sym}</strong>
+          <span className="tape-detail">{item.detail}</span>
+          <span className={`tape-badge ${item.tone}`}>{item.badge}</span>
+        </span>
+      ))}
+    </div>
+  )
+  return (
+    <div className="ticker-tape" role="region" aria-label="Profile ticker">
+      <div className="tape-track">
+        {track(false)}
+        {track(true)}
+      </div>
+    </div>
+  )
+}
+
 export default function Layout() {
   const { pathname, hash } = useLocation()
   useNumberKeys()
@@ -102,6 +124,7 @@ export default function Layout() {
           </nav>
           <Clock />
         </div>
+        <TickerTape />
       </header>
       <main>
         {/* Keyed on the path so each new page mounts fresh and plays the fade-in in App.css. */}

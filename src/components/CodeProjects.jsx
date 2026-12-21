@@ -8,7 +8,11 @@ export default function CodeProjects({ compact = false }) {
       {codeProjects.map((p) => (
         <article key={p.name} className="code-card">
           <div className="card-top">
-            <h3>{p.name}</h3>
+            <div className="code-title">
+              {p.ticker && <span className="sym">{p.ticker}</span>}
+              <h3>{p.name}</h3>
+            </div>
+            {p.metric && <span className="quote-metric">{p.metric}</span>}
             {p.award && <span className="award">{p.award}</span>}
           </div>
           <p className="code-tagline">{p.tagline}</p>

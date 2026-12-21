@@ -45,7 +45,18 @@ export const EXPERIENCE = [
 
 // Grouped technical skills for fast scanning.
 export const SKILL_GROUPS = [
-  { label: 'Languages', items: ['Python', 'Java', 'C++', 'JavaScript', 'C'] },
-  { label: 'Frameworks & ML', items: ['React', 'Flask', 'FastAPI', 'scikit-learn', 'OpenAI Whisper'] },
-  { label: 'Cloud & Infra', items: ['AWS Certified', 'Microsoft Azure', 'Azure Blob Storage', 'Docker', 'Git'] },
+  { label: 'Languages', items: ['Python', 'Java', 'C++', 'TypeScript', 'JavaScript', 'C'] },
+  { label: 'Frameworks & ML', items: ['React', 'FastAPI', 'Flask', 'Electron', 'scikit-learn', 'OpenAI Whisper'] },
+  { label: 'Systems, Data & Cloud', items: ['AWS', 'Microsoft Azure', 'CompTIA Network+', 'Docker', 'PostgreSQL / pgvector', 'CMake'] },
+]
+
+// Wall Street-style ticker tape items shown below the terminal header.
+export const TICKER_ITEMS = [
+  { sym: '$STAV', detail: "USC CS '30", badge: 'OPEN · SUMMER 2027', tone: 'up' },
+  { sym: 'HFT', detail: 'JAVA ORDER BOOK', badge: '39K MSG/S', tone: 'up' },
+  { sym: 'TAVS', detail: 'C++20 + X86-64 JIT', badge: 'FIXED-POINT DEC', tone: 'gold' },
+  { sym: 'NTRA', detail: 'LOCAL AI STUDY APP', badge: 'FASTAPI · PGVECTOR', tone: 'info' },
+  { sym: 'ZENTECH', detail: 'TECH INTERN', badge: 'AZURE · 20 DOCKER ENVS', tone: 'up' },
+  { sym: 'TSA', detail: 'TEXAS SOFTWARE DEV', badge: '1ST PLACE', tone: 'gold' },
+  { sym: 'CERTS', detail: 'CLOUD & NET', badge: 'AWS · AZURE · NETWORK+', tone: 'up' },
 ]
