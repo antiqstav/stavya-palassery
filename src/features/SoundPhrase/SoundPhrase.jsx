@@ -12,7 +12,9 @@ export default function SoundPhrase() {
   const [fileName, setFileName] = useState('')
   const [dragging, setDragging] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [modelLoaded, setModelLoaded] = useState(false)
   const workerRef = useRef(null)
+  const jobIdRef = useRef(0)
 
   useEffect(() => () => workerRef.current?.terminate(), [])
 
@@ -22,18 +24,23 @@ export default function SoundPhrase() {
       worker.onmessage = (event) => {
         const msg = event.data
         if (msg.type === 'download') setPercent((p) => Math.max(p, msg.percent))
-        else if (msg.type === 'stage') setStage(msg.stage)
-        else if (msg.type === 'result') {
+        else if (msg.type === 'stage') {
+          if (msg.stage === 'transcribing') setModelLoaded(true)
+          setStage(msg.stage)
+        } else if (msg.type === 'result') {
+          setModelLoaded(true)
           setText(msg.text)
           setStage('done')
         } else if (msg.type === 'error') {
           console.error('SoundPhrase worker error:', msg.message)
+          setPercent(0)
           setError(FRIENDLY_WORKER_ERROR)
           setStage('error')
         }
       }
       worker.onerror = (event) => {
         console.error('SoundPhrase worker crashed:', event.message)
+        setPercent(0)
         setError(FRIENDLY_WORKER_ERROR)
         setStage('error')
       }
@@ -44,24 +51,30 @@ export default function SoundPhrase() {
 
   const transcribe = async (file) => {
     if (!file) return
+    const jobId = ++jobIdRef.current
     setFileName(file.name)
     setError('')
     setText('')
     setCopied(false)
+    if (!modelLoaded) setPercent(0)
     setStage('decoding')
     try {
       const audio = await decodeToMono16k(file)
+      if (jobIdRef.current !== jobId) return
       setStage('loading')
       getWorker().postMessage({ type: 'transcribe', audio }, [audio.buffer])
     } catch (err) {
+      if (jobIdRef.current !== jobId) return
       setError(err.message)
       setStage('error')
     }
   }
 
   const cancel = () => {
+    jobIdRef.current++
     workerRef.current?.terminate()
     workerRef.current = null
+    setModelLoaded(false)
     setPercent(0)
     setStage('idle')
   }
@@ -99,13 +112,16 @@ export default function SoundPhrase() {
       stage === 'decoding'
         ? 'Reading your file…'
         : stage === 'loading'
-          ? `Loading the Whisper model (first time only)… ${percent}%`
+          ? modelLoaded
+            ? 'Preparing model…'
+            : `Loading the Whisper model (first time only)… ${percent}%`
           : 'Transcribing…'
+    const indeterminate = stage === 'transcribing' || stage === 'decoding' || (stage === 'loading' && modelLoaded)
     return (
       <div>
         <p className="status" role="status">{label}</p>
-        <div className={stage === 'transcribing' || stage === 'decoding' ? 'gauge busy' : 'gauge'}>
-          <span style={stage === 'loading' ? { width: `${percent}%` } : undefined} />
+        <div className={indeterminate ? 'gauge busy' : 'gauge'}>
+          <span style={!indeterminate ? { width: `${percent}%` } : undefined} />
         </div>
         <p className="hint">{fileName}</p>
         <button type="button" className="btn small" onClick={cancel}>Cancel</button>

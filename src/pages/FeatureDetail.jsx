@@ -14,7 +14,7 @@ export default function FeatureDetail() {
 
   return (
     <>
-      <p className="crumbs"><Link to="/features">Features</Link> / {feature.ticker || feature.title}</p>
+      <p className="crumbs"><Link to="/features">Builds</Link> / {feature.ticker || feature.title}</p>
       <div className="feature-head">
         <h1 className="page-title">{feature.title}</h1>
         {feature.ticker && <span className="sym">{feature.ticker}</span>}
@@ -38,9 +38,6 @@ export default function FeatureDetail() {
         <div>
           <h2>How it works</h2>
           <p>{feature.details}</p>
-          {feature.repo && (
-            <p><a href={feature.repo} target="_blank" rel="noopener noreferrer">View source on GitHub</a></p>
-          )}
         </div>
         {feature.Diagram && (
           <figure className="how-diagram">

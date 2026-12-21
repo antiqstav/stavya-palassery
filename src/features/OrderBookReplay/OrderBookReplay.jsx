@@ -304,7 +304,7 @@ export default function OrderBookReplay() {
   if (!data || !view) return <p className="status" role="status">Loading GOOG market data…</p>
 
   const chooseModel = (m) => { setModel(m); start(data, m, latency) }
-  const chooseLatency = (l) => { setLatency(l); start(data, model, l) }
+  const chooseLatency = (l) => { setLatency(l); setCompare(null); start(data, model, l) }
   const togglePlay = () => {
     if (view.done) return
     if (!playing) clockRef.current = Math.max(clockRef.current, simRef.current.time)
@@ -358,7 +358,7 @@ export default function OrderBookReplay() {
             <div><dt>Profit</dt><dd className={view.profit < 0 ? 'neg' : undefined}>{money(view.profit)}</dd></div>
             <div><dt>Position</dt><dd>{view.position > 0 ? '+' : ''}{view.position} sh</dd></div>
             <div><dt>Fills</dt><dd>{view.fills}</dd></div>
-            <div><dt>Realized</dt><dd>{money(view.realized)}</dd></div>
+            <div><dt>Realized</dt><dd className={view.realized < 0 ? 'neg' : undefined}>{money(view.realized)}</dd></div>
           </dl>
 
           <PnlChart series={view.series} total={view.total} />
@@ -376,7 +376,14 @@ export default function OrderBookReplay() {
 
       <div className="obr-compare-wrap">
         <div className="obr-compare-head">
-          <h3>Same market, four answers</h3>
+          <div>
+            <h3>Same market, four answers</h3>
+            {compare && (
+              <p className="hint">
+                Latency: {LATENCIES.find((l) => l.ns === compare.latency)?.label}
+              </p>
+            )}
+          </div>
           <button type="button" className="btn small" onClick={runCompare}>
             {compare ? 'Run again' : 'Compare models'}
           </button>

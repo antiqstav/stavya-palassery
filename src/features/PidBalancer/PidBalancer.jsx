@@ -229,7 +229,7 @@ export default function PidBalancer() {
     const ro = new ResizeObserver(redraw)
     ro.observe(canvas)
     return () => ro.disconnect()
-  })
+  }, [])
 
   useEffect(() => {
     if (!running) return
@@ -286,11 +286,25 @@ export default function PidBalancer() {
     sim().controller.set(p.gains)
     restart()
   }
-  const changeWind = (v) => { setWind(v); sim().wind = v }
-  const changeTarget = (v) => { setTarget(v); sim().targetX = v }
+  const changeWind = (v) => {
+    setWind(v)
+    const s = sim()
+    s.wind = v
+    if (!running && canvasRef.current) draw(canvasRef.current, s)
+  }
+  const changeTarget = (v) => {
+    setTarget(v)
+    const s = sim()
+    s.targetX = v
+    if (!running && canvasRef.current) draw(canvasRef.current, s)
+  }
   const push = (dir) => {
-    sim().push(dir * PUSH_SPIN)
-    if (!running && sim().status === 'balancing') setRunning(true)
+    const s = sim()
+    s.push(dir * PUSH_SPIN)
+    if (!running && s.status === 'balancing') {
+      setView(snapshot())
+      setRunning(true)
+    }
   }
 
   const v = view
@@ -320,8 +334,8 @@ export default function PidBalancer() {
       </div>
 
       <div className="pid-transport">
-        <button type="button" className="btn small" onClick={() => push(-1)} disabled={down}>← Push</button>
-        <button type="button" className="btn small" onClick={() => push(1)} disabled={down}>Push →</button>
+        <button type="button" className="btn small" onClick={() => push(-1)} disabled={!v || down}>← Push</button>
+        <button type="button" className="btn small" onClick={() => push(1)} disabled={!v || down}>Push →</button>
         <button type="button" className="btn small" onClick={restart}>Restart</button>
         <dl className="pid-readout">
           <div><dt>Balanced</dt><dd>{v ? `${v.balanced.toFixed(1)} s` : '—'}</dd></div>

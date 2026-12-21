@@ -1,12 +1,23 @@
 import { useState } from 'react'
-
+import { ContactLine } from '../components/ContactLinks.jsx'
 import { EMAIL } from '../links.js'
 
 export default function Contact() {
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
+  const [copied, setCopied] = useState(false)
 
   const href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Hello from ${name || 'your website'}`)}&body=${encodeURIComponent(message)}`
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
 
   return (
     <>
@@ -20,7 +31,13 @@ export default function Contact() {
         <label htmlFor="message">Message</label>
         <textarea id="message" rows="5" value={message} onChange={(e) => setMessage(e.target.value)} />
       </div>
-      <a className="btn primary" href={href}>Open in email</a>
+      <div className="row">
+        <a className="btn primary" href={href}>Open in email</a>
+        <button type="button" className="btn" onClick={copyEmail}>
+          {copied ? 'Email copied' : `Copy ${EMAIL}`}
+        </button>
+      </div>
+      <ContactLine />
     </>
   )
 }

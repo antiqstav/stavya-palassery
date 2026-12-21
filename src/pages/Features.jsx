@@ -15,7 +15,7 @@ export default function Features() {
   return (
     <>
       <p className="eyebrow">ls builds/</p>
-      <h1 className="page-title">Features</h1>
+      <h1 className="page-title">Builds</h1>
       {features.length === 0 ? (
         <div className="slot">
           <strong>No builds yet</strong>

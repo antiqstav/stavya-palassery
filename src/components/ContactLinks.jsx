@@ -2,7 +2,7 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../links.js'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
-// The four ways to reach me, as one line of mono links.
+// Direct contact links, as one line of mono links.
 export function ContactLine() {
   return (
     <p className="contact-line">

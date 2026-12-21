@@ -12,7 +12,14 @@ export default function CodeProjects({ compact = false }) {
             {p.award && <span className="award">{p.award}</span>}
           </div>
           <p className="code-tagline">{p.tagline}</p>
-          {!compact && (
+          {compact ? (
+            <details className="code-more">
+              <summary>Key highlights ({p.points.length})</summary>
+              <ul className="code-points">
+                {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+            </details>
+          ) : (
             <ul className="code-points">
               {p.points.map((pt) => <li key={pt}>{pt}</li>)}
             </ul>

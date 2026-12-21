@@ -8,7 +8,7 @@ export default function About() {
       <p className="eyebrow">cat about.txt</p>
       <div className="about-layout">
         <figure className="about-image-wrap">
-          <img className="about-image" src="/IMG_7538.jpeg" alt="Photo of Stavya Palassery" />
+          <img className="about-image" src="/IMG_7538.jpeg" alt="Photo of Stavya Palassery" width="640" height="854" decoding="async" fetchPriority="high" />
         </figure>
         <div className="about-copy">
           <h1 className="page-title">About</h1>

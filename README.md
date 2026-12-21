@@ -1,3 +1,3 @@
-# Stav's Garage
+# Stavya Palassery
 
-## My portfolio website with all of my links and upcoming projects.
+Personal website and interactive browser builds — market simulators, control systems, and audio tools.

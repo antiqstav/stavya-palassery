@@ -26,9 +26,6 @@
 
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  /* older names still used by a few components */
-  --font-display: var(--font-sans);
-  --font-body: var(--font-sans);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

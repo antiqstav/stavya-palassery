@@ -6,7 +6,7 @@ import { RESUME_URL } from '../links.js'
 // Pressing a tab's number key opens it (see useNumberKeys below).
 const links = [
   { to: '/', label: 'Home', key: '1', end: true },
-  { to: '/features', label: 'Features', key: '2' },
+  { to: '/features', label: 'Builds', key: '2' },
   { to: '/about', label: 'About', key: '3' },
   { to: '/contact', label: 'Contact', key: '4' },
 ]
@@ -64,7 +64,7 @@ function Clock() {
     <span className="term-clock">
       <span className="live-dot" aria-hidden="true" />
       {CLOCKS.map((c) => {
-        const time = now.toLocaleTimeString('en-US', { timeZone: c.timeZone, hour12: false })
+        const time = now.toLocaleTimeString('en-US', { timeZone: c.timeZone, hourCycle: 'h23' })
         return (
           <span key={c.label} className="clock-zone" aria-label={`${c.city} time ${time}`}>
             {c.label} <strong>{time}</strong>
@@ -76,9 +76,12 @@ function Clock() {
 }
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useNumberKeys()
   useDocumentTitle(pathname)
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0)
+  }, [pathname, hash])
   return (
     <div className="shell">
       <header className="term-header">
