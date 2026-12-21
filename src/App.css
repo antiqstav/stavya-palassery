@@ -78,6 +78,8 @@ main { flex: 1; padding-block: 2.5rem 4rem; }
 .tagline { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin: 0 0 1.1rem; font-family: var(--font-mono); font-size: .88rem; letter-spacing: .04em; color: var(--ink); }
 .tagline span { padding: .15rem .5rem; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); }
 .tagline span:first-child { border-color: rgba(240, 53, 63, .5); color: var(--signal); }
+.hero-links { margin-top: 1.25rem; }
+.hero-cta { margin-top: .65rem; }
 
 /* ---------- home: about teaser (in hero) ---------- */
 .hero-about { overflow: hidden; }
@@ -148,7 +150,7 @@ main { flex: 1; padding-block: 2.5rem 4rem; }
 
 /* ---------- key-value specs (about teaser) ---------- */
 .kv { display: grid; gap: 0; margin: 0; font-family: var(--font-mono); font-size: .8rem; }
-.kv > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+.kv > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
 .kv > div:last-child { border-bottom: 0; }
 .kv dt { color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
 .kv dd { margin: 0; color: var(--ink); }

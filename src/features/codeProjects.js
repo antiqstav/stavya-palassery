@@ -1,42 +1,38 @@
-// Full-stack and backend projects that live on GitHub rather than as in-browser demos.
+// Full-stack, systems, and backend projects that live on GitHub.
 // Each point describes what is actually in that repository's code.
 export const codeProjects = [
   {
-    name: 'Whisperly',
-    tagline: 'A speech-to-text platform for people who are hard of hearing.',
-    award: '4th · Texas TSA 2025–26',
-    points: [
-      'Flask REST API: upload an audio file, the server runs Whisper and returns the transcript as JSON',
-      'FastAPI WebSocket server that streams microphone audio in chunks for live captions',
-      'Three modes: file upload, browser voice notes, and live listening',
-    ],
-    stack: ['Python', 'Flask', 'FastAPI', 'WebSockets', 'Whisper', 'JavaScript'],
-    repo: 'https://github.com/antiqstav/Whisperly',
-    demo: 'soundphrase',
-  },
-  {
-    name: 'GreenAcres',
-    tagline: 'A crop-planning web app for beginning farmers, built with a team of three.',
-    award: '1st · Texas TSA 2024–25',
-    points: [
-      'Flask API that serves a crop-recommendation model from soil and weather inputs',
-      'Pulls live weather for the farmer’s location from the Open-Meteo API',
-      'User accounts and a crop-management console with profit tracking, stored in Firebase Firestore',
-      'Interactive field map built with Leaflet and OpenStreetMap',
-    ],
-    stack: ['Python', 'Flask', 'Firebase', 'Firestore', 'JavaScript', 'Leaflet'],
-    repo: 'https://github.com/antiqstav/greenAcres',
-  },
-  {
     name: 'HFT Simulator',
-    tagline: 'The original Java engine behind the in-browser demo.',
+    tagline: 'A Java limit order book, matching engine, and market-making simulator.',
     points: [
-      'Limit order book with price-time priority and an order index, replaying about 39,000 messages a second',
-      'Replay driver for LOBSTER market data, checked against exchange snapshots',
-      'Randomized invariant tests, four queue fill models, and a latency-aware simulator',
+      'Limit order book with price-time priority and an order index, replaying ~39,000 messages a second',
+      'Replay driver for historical LOBSTER market data, validated against exchange snapshots',
+      'Randomized invariant tests, four queue fill models, and nanosecond latency simulation',
     ],
     stack: ['Java'],
     repo: 'https://github.com/antiqstav/hft-simulator',
     demo: 'hft-simulator',
+  },
+  {
+    name: 'Notra',
+    tagline: 'A 100% local macOS AI study app with hybrid search and page-linked results from uploaded notes.',
+    points: [
+      'Hybrid keyword and semantic vector search with AI reranking and live-streamed tutor answers',
+      'Generates printable study guides, 1-sheet cheat sheets, and mock exams with separate answer keys',
+      'Ingests PDFs, scans via offline Apple Vision OCR, and ZIP bundles with built-in SymPy math checking',
+    ],
+    stack: ['Python', 'FastAPI', 'TypeScript', 'React', 'Electron', 'pgvector'],
+    repo: 'https://github.com/antiqstav/notra',
+  },
+  {
+    name: 'Tavs',
+    tagline: 'A statically typed C++20 programming language, bytecode VM, and JIT runtime for financial computing.',
+    points: [
+      'Optimizing bytecode compiler, binary verifier, mark-and-sweep GC VM, and in-memory x86-64 W^X JIT',
+      'Exact fixed-point dec math with banker’s rounding, explicit conversions, and compile-time @noalloc checks',
+      'Zero-copy borrowed host views (view<T>) with a versioned C99 ABI and Python embedding runtime',
+    ],
+    stack: ['C++20', 'x86-64 JIT', 'C99 ABI', 'Python', 'CMake'],
+    repo: 'https://github.com/antiqstav/tavs',
   },
 ]

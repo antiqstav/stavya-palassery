@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import CodeProjects from '../components/CodeProjects.jsx'
-import { ContactLine, ContactPanel } from '../components/ContactLinks.jsx'
+import { ContactPanel } from '../components/ContactLinks.jsx'
 import ProfileHighlights from '../components/ProfileHighlights.jsx'
 import Recognition from '../components/Recognition.jsx'
 import { features } from '../features/index.js'
-import { RESUME_URL } from '../links.js'
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '../links.js'
 
-// Home follows an inverted-pyramid flow: intro + About profile, compact interactive
-// builds strip, Experience & Skills, GitHub projects, awards, and contact CTA.
+// Home flow: hero + About profile, GitHub projects, Experience & Skills,
+// awards, interactive browser builds, and contact CTA.
 export default function Home() {
   return (
     <>
@@ -20,16 +20,17 @@ export default function Home() {
             <span>Minor in finance</span>
             <span>Full-stack · quant · robotics</span>
           </p>
-          <p className="lede">
-            Live builds you can run right here in your browser: market simulators, control systems,
-            and audio tools, each with the story of how it works.
-          </p>
-          <div className="actions">
-            <Link to="/features" className="btn primary">Browse builds</Link>
-            <a href={RESUME_URL} className="btn" target="_blank" rel="noopener noreferrer">Résumé (PDF) ↗</a>
-            <Link to="/contact" className="btn">Get in touch</Link>
+          <div className="actions hero-links">
+            <a href={RESUME_URL} className="btn" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+            <a href={LINKEDIN_URL} className="btn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={GITHUB_URL} className="btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
-          <ContactLine />
+          <div className="actions hero-cta">
+            <Link to="/features" className="btn primary">Check out my builds</Link>
+          </div>
+          <p className="contact-line">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
         </div>
 
         <aside className="term-panel hero-about" aria-labelledby="home-about">
@@ -53,14 +54,38 @@ export default function Home() {
               </div>
             </div>
             <dl className="kv">
-              <div><dt>School</dt><dd>USC · B.S. CS, 2030</dd></div>
-              <div><dt>Minor</dt><dd>Finance</dd></div>
+              <div><dt>School</dt><dd>University of Southern California</dd></div>
+              <div><dt>Major</dt><dd>BS Computer Science, minoring in Business Finance</dd></div>
               <div><dt>Based</dt><dd>Los Angeles, from Houston</dd></div>
-              <div><dt>Cert</dt><dd>AWS Cloud Practitioner</dd></div>
+              <div><dt>Certs</dt><dd>AWS, Microsoft Azure, CompTIA Network+</dd></div>
               <div><dt>Languages</dt><dd>Python, Java, C++, JS, C</dd></div>
             </dl>
           </div>
         </aside>
+      </section>
+
+      <section className="section" aria-labelledby="home-code">
+        <div className="section-head">
+          <h2 id="home-code">GitHub projects I've been working on</h2>
+          <Link to="/features#full-stack">Details →</Link>
+        </div>
+        <CodeProjects compact />
+      </section>
+
+      <section className="section" aria-labelledby="home-experience">
+        <div className="section-head">
+          <h2 id="home-experience">Experience &amp; skills</h2>
+          <Link to="/about">More background →</Link>
+        </div>
+        <ProfileHighlights />
+      </section>
+
+      <section className="section" aria-labelledby="home-awards">
+        <div className="section-head">
+          <h2 id="home-awards">Awards and recognition</h2>
+          <Link to="/about">All background →</Link>
+        </div>
+        <Recognition />
       </section>
 
       {features.length > 0 && (
@@ -85,30 +110,6 @@ export default function Home() {
           </ul>
         </section>
       )}
-
-      <section className="section" aria-labelledby="home-experience">
-        <div className="section-head">
-          <h2 id="home-experience">Experience &amp; skills</h2>
-          <Link to="/about">More background →</Link>
-        </div>
-        <ProfileHighlights />
-      </section>
-
-      <section className="section" aria-labelledby="home-code">
-        <div className="section-head">
-          <h2 id="home-code">GitHub projects I've been working on</h2>
-          <Link to="/features#full-stack">Details →</Link>
-        </div>
-        <CodeProjects compact />
-      </section>
-
-      <section className="section" aria-labelledby="home-awards">
-        <div className="section-head">
-          <h2 id="home-awards">Awards and recognition</h2>
-          <Link to="/about">All background →</Link>
-        </div>
-        <Recognition />
-      </section>
 
       <div className="section">
         <ContactPanel />

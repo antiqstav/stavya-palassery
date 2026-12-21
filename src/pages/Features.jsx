@@ -31,7 +31,7 @@ export default function Features() {
 
       <section className="section" id="full-stack" aria-labelledby="fs-title">
         <div className="section-head">
-          <h2 id="fs-title">Full-stack projects</h2>
+          <h2 id="fs-title">GitHub projects</h2>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">All repos ↗</a>
         </div>
         <CodeProjects />
