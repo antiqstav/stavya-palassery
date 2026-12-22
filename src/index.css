@@ -6,10 +6,10 @@
 
   --bg: #06080b;          /* page background */
   --paper: #0b1015;       /* inset wells: charts, ladders, canvases */
-  --surface: #10161d;     /* panels and cards */
+  --surface: #10161d;     /* overlays and demo panels */
   --raised: #17202a;      /* headers, buttons, hover */
   --line: #1f2a35;        /* hairlines */
-  --line-strong: #2e3c4b; /* panel borders */
+  --line-strong: #2e3c4b; /* section rules & borders */
 
   --ink: #dbe4ec;         /* main text */
   --muted: #98a9ba;       /* secondary text */
@@ -17,10 +17,10 @@
 
   --signal: #f0353f;      /* cardinal red: brand, active, highlights */
   --signal-ink: #06080b;  /* text on cardinal */
-  --gold: #ffcc00;        /* USC gold: second accent for awards, prompts and the brand */
+  --gold: #ffcc00;        /* USC gold: awards, highlights */
   --accent: #3fb950;      /* green: primary data, "good" */
   --accent-ink: #06080b;
-  --up: #3fb950;          /* gains, bids */
+  --up: #3fb950;          /* gains, bids, live status */
   --down: #f85149;        /* losses, asks, errors */
   --info: #4cc9f0;        /* neutral highlight */
 
@@ -33,21 +33,19 @@ html, body, #root { min-height: 100%; }
 body {
   margin: 0;
   background-color: var(--bg);
-  /* a very faint chart grid behind everything */
   background-image:
-    linear-gradient(rgba(138, 154, 171, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(138, 154, 171, .045) 1px, transparent 1px);
+    linear-gradient(rgba(138, 154, 171, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 154, 171, .04) 1px, transparent 1px);
   background-size: 32px 32px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--font-sans); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -0.015em; font-weight: 700; color: #f2f6fa; }
-p { margin: 0 0 1em; }
+h1, h2, h3 { font-family: var(--font-sans); line-height: 1.15; margin: 0; letter-spacing: -0.015em; font-weight: 700; color: #f2f6fa; }
+p { margin: 0; }
 a { color: var(--signal); text-underline-offset: 3px; }
 a:hover { color: #ffc55c; }
 ::selection { background: rgba(240, 53, 63, .3); }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 3px; }
-.highlight { color: #ff6b6b; } /* USC cardinal, lifted for a dark background */

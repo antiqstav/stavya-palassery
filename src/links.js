@@ -50,13 +50,11 @@ export const SKILL_GROUPS = [
   { label: 'Systems, Data & Cloud', items: ['AWS', 'Microsoft Azure', 'CompTIA Network+', 'Docker', 'PostgreSQL / pgvector', 'CMake'] },
 ]
 
-// Wall Street-style ticker tape items shown below the terminal header.
+// Wall Street-style ticker tape items shown at the top of the page.
 export const TICKER_ITEMS = [
-  { sym: '$STAV', detail: "USC CS '30", badge: 'OPEN · SUMMER 2027', tone: 'up' },
+  { sym: '$STAV', detail: "USC CS '30", badge: 'SWE · QUANT', tone: 'up' },
   { sym: 'HFT', detail: 'JAVA ORDER BOOK', badge: '39K MSG/S', tone: 'up' },
   { sym: 'TAVS', detail: 'C++20 + X86-64 JIT', badge: 'FIXED-POINT DEC', tone: 'gold' },
   { sym: 'NTRA', detail: 'LOCAL AI STUDY APP', badge: 'FASTAPI · PGVECTOR', tone: 'info' },
-  { sym: 'ZENTECH', detail: 'TECH INTERN', badge: 'AZURE · 20 DOCKER ENVS', tone: 'up' },
-  { sym: 'TSA', detail: 'TEXAS SOFTWARE DEV', badge: '1ST PLACE', tone: 'gold' },
   { sym: 'CERTS', detail: 'CLOUD & NET', badge: 'AWS · AZURE · NETWORK+', tone: 'up' },
 ]

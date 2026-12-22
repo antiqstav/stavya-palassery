@@ -13,7 +13,6 @@ export const codeProjects = [
     ],
     stack: ['Java'],
     repo: 'https://github.com/antiqstav/hft-simulator',
-    demo: 'hft-simulator',
   },
   {
     name: 'Notra',

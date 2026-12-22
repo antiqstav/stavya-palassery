@@ -1,3 +1,3 @@
-# Stavya Palassery
+# Stavya Palassery (Single-Page Terminal Portfolio)
 
-Personal website and interactive browser builds — market simulators, control systems, and audio tools.
+A concise, zero-clutter single-page Wall Street execution-ledger portfolio.
