@@ -225,6 +225,34 @@ export default function App() {
             </dl>
           </div>
         </section>
+
+        {/* Reach Out */}
+        <section className="term-panel reach-panel" aria-labelledby="reach-head">
+          <div className="panel-head">
+            <span id="reach-head"><b>■</b> REACH OUT</span>
+            <span className="status-ok">● DIRECT</span>
+          </div>
+          <div className="reach-body">
+            <div className="reach-copy">
+              <h2>Let&apos;s Talk</h2>
+              <p>
+                Always happy to connect on internships, systems/quant builds, or anything interesting — email is fastest.
+              </p>
+              <div className="email-row">
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <button type="button" className="copy-link" onClick={copyEmail}>
+                  {copied ? 'Copied ✓' : 'Copy'}
+                </button>
+              </div>
+            </div>
+            <div className="reach-actions">
+              <a href={`mailto:${EMAIL}`} className="btn primary">Email me</a>
+              <a href={RESUME_URL} className="btn" target="_blank" rel="noopener noreferrer">Résumé (PDF) ↗</a>
+              <a href={LINKEDIN_URL} className="btn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href={GITHUB_URL} className="btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="status-bar">
