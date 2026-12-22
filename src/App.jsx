@@ -24,7 +24,8 @@ function Clock() {
     return () => clearInterval(id)
   }, [])
   return (
-    <span className="ledger-clock">
+    <span className="term-clock">
+      <span className="live-dot" aria-hidden="true" />
       {CLOCKS.map((c) => {
         const time = now.toLocaleTimeString('en-US', { timeZone: c.timeZone, hourCycle: 'h23' })
         return (
@@ -73,143 +74,166 @@ export default function App() {
   }
 
   return (
-    <div className="page">
-      <header className="top-chrome">
+    <div className="shell">
+      <header className="term-header">
         <TickerTape />
+        <div className="wrap term-bar">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">SP</span>
+            <span className="brand-name">STAVYA PALASSERY</span>
+            <span className="brand-sym" aria-hidden="true">$STAV</span>
+          </div>
+          <nav className="top-links" aria-label="Quick links">
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </nav>
+          <Clock />
+        </div>
       </header>
 
-      <main className="ledger">
-        {/* Identity Header */}
-        <section className="identity" aria-label="Introduction">
-          <div className="identity-meta">
-            <span className="identity-sym">$STAV · STAVYA PALASSERY</span>
-            <span className="identity-status">
-              <span className="live-dot" aria-hidden="true" />
-              SWE · QUANT
-            </span>
-          </div>
-
-          <div className="identity-main">
-            <img
-              src="/avatar.jpg"
-              alt="Photo of Stavya Palassery"
-              width="68"
-              height="68"
-              decoding="async"
-              fetchPriority="high"
-              className="identity-avatar"
-            />
-            <div className="identity-copy">
-              <h1>Stavya Palassery</h1>
-              <p>
-                BS Computer Science &amp; Business Finance minor at the{' '}
-                <span className="hl">University of Southern California</span> (Class of 2030).
-                From Houston, Texas — building trading engines, local AI tools, compilers, and robot controllers.
-              </p>
+      <main className="wrap sheet">
+        {/* Top Tear-Sheet Split: Profile Intro + Key Specs Table */}
+        <section className="sheet-top" aria-label="Overview">
+          <div className="sheet-intro">
+            <p className="eyebrow">EQUITY PROFILE · $STAV</p>
+            <div className="intro-head">
+              <img
+                src="/avatar.jpg"
+                alt="Photo of Stavya Palassery"
+                width="72"
+                height="72"
+                decoding="async"
+                fetchPriority="high"
+                className="intro-avatar"
+              />
+              <div>
+                <h1>Stavya Palassery</h1>
+                <p className="intro-sub">USC CS &apos;30 · Business Finance minor</p>
+              </div>
+            </div>
+            <p className="intro-copy">
+              Systems, quant, and full-stack builder from Houston, Texas. I build trading engines,
+              local AI tools, compilers, and robot controllers.
+            </p>
+            <div className="actions">
+              <a href={RESUME_URL} className="btn primary" target="_blank" rel="noopener noreferrer">
+                Résumé (PDF) ↗
+              </a>
+              <a href={LINKEDIN_URL} className="btn" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
+              <a href={GITHUB_URL} className="btn" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+            <div className="email-row">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <button type="button" className="copy-link" onClick={copyEmail}>
+                {copied ? 'Copied ✓' : 'Copy'}
+              </button>
             </div>
           </div>
 
-          <nav className="action-bar" aria-label="Primary links">
-            <a href={RESUME_URL} className="action-primary" target="_blank" rel="noopener noreferrer">
-              Résumé (PDF) ↗
-            </a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <button type="button" className="copy-link" onClick={copyEmail}>
-              {copied ? 'Copied ✓' : 'Copy email'}
-            </button>
-          </nav>
+          <aside className="term-panel" aria-labelledby="specs-head">
+            <div className="panel-head">
+              <span id="specs-head"><b>$STAV</b> · KEY SPECS</span>
+              <span className="status-ok">● SWE · QUANT</span>
+            </div>
+            <dl className="kv-panel">
+              <div><dt>School</dt><dd>University of Southern California</dd></div>
+              <div><dt>Major</dt><dd>BS Computer Science, minoring in Business Finance</dd></div>
+              <div><dt>Class</dt><dd>Expected May 2030</dd></div>
+              <div><dt>Certs</dt><dd>AWS, Microsoft Azure, CompTIA Network+</dd></div>
+              <div><dt>Based</dt><dd>Los Angeles / Houston</dd></div>
+            </dl>
+          </aside>
         </section>
 
-        {/* 01 / GitHub Projects */}
-        <section className="block" aria-labelledby="sec-projects">
-          <div className="block-head">
-            <h2 id="sec-projects">01 / GitHub Projects</h2>
+        {/* Full-Width GitHub Projects Quote Table */}
+        <section className="term-panel" aria-labelledby="proj-head">
+          <div className="panel-head">
+            <span id="proj-head"><b>■</b> GITHUB PROJECTS</span>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">All repos ↗</a>
           </div>
-          <ul className="rows">
+          <ul className="quote-rows">
             {codeProjects.map((p) => (
-              <li key={p.name} className="row-project">
+              <li key={p.name} className="quote-row">
                 <span className="sym">{p.ticker}</span>
-                <div className="row-body">
+                <div className="quote-body">
                   <strong>{p.name}</strong>
                   <p>{p.tagline}</p>
                 </div>
-                <div className="row-links">
-                  <a href={p.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
+                <a href={p.repo} className="quote-link" target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
+                </a>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* 02 / Experience & Leadership */}
-        <section className="block" aria-labelledby="sec-exp">
-          <div className="block-head">
-            <h2 id="sec-exp">02 / Experience &amp; Leadership</h2>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">Full résumé ↗</a>
-          </div>
-          <ol className="rows">
-            {EXPERIENCE.map((item) => (
-              <li key={`${item.role}-${item.org}`} className="row-exp">
-                <span className="row-period">{item.period}</span>
-                <div className="row-body">
-                  <div className="exp-heading">
-                    <strong>{item.role}</strong>
-                    <span className="exp-org">— {item.org}</span>
+        {/* Bottom 2-Column Institutional Ledger: Experience + Stack & Awards */}
+        <section className="sheet-bottom" aria-label="Experience, stack, and awards">
+          <div className="term-panel">
+            <div className="panel-head">
+              <span><b>■</b> EXPERIENCE &amp; LEADERSHIP</span>
+              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">Full résumé ↗</a>
+            </div>
+            <ol className="exp-rows">
+              {EXPERIENCE.map((item) => (
+                <li key={`${item.role}-${item.org}`}>
+                  <div className="exp-top">
+                    <div className="exp-title">
+                      <strong>{item.role}</strong>
+                      <span className="exp-org">· {item.org}</span>
+                    </div>
+                    <span className="exp-period">{item.period}</span>
                   </div>
                   <p>{item.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* 03 / Credentials, Stack & Awards */}
-        <section className="block" aria-labelledby="sec-specs">
-          <div className="block-head">
-            <h2 id="sec-specs">03 / Credentials, Stack &amp; Awards</h2>
+                </li>
+              ))}
+            </ol>
           </div>
-          <dl className="specs-ledger">
-            <div>
-              <dt>School</dt>
-              <dd>University of Southern California · BS Computer Science, minoring in Business Finance (Expected May 2030)</dd>
-            </div>
-            <div>
-              <dt>Certs</dt>
-              <dd>AWS, Microsoft Azure, CompTIA Network+</dd>
-            </div>
-            {SKILL_GROUPS.map((g) => (
-              <div key={g.label}>
-                <dt>{g.label}</dt>
-                <dd>{g.items.join(', ')}</dd>
-              </div>
-            ))}
-            <div>
-              <dt>Awards</dt>
-              <dd className="awards-inline">
-                {RECOGNITION.map((r, i) => (
-                  <span key={r.label}>
-                    {i > 0 && <span className="sep" aria-hidden="true"> · </span>}
-                    <strong className="gold">{r.value}</strong> {r.label}
-                  </span>
-                ))}
-              </dd>
-            </div>
-            <div>
-              <dt>Outside</dt>
-              <dd>Los Angeles / Houston · Violin · Laufey</dd>
-            </div>
-          </dl>
-        </section>
 
-        <footer className="ledger-footer">
-          <span><span className="ok">●</span> SYS OK</span>
-          <Clock />
-          <span className="push">© {new Date().getFullYear()} Stavya Palassery</span>
-        </footer>
+          <div className="term-panel">
+            <div className="panel-head">
+              <span><b>■</b> STACK &amp; AWARDS</span>
+              <span>CORE</span>
+            </div>
+            <dl className="stack-rows">
+              {SKILL_GROUPS.map((g) => (
+                <div key={g.label}>
+                  <dt>{g.label}</dt>
+                  <dd>{g.items.join(', ')}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>Awards</dt>
+                <dd className="awards-list">
+                  {RECOGNITION.map((r) => (
+                    <span key={r.label} className="award-line">
+                      <strong className="gold">{r.value}</strong> {r.label}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt>Outside</dt>
+                <dd>Violin · Laufey</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
       </main>
+
+      <footer className="status-bar">
+        <div className="wrap">
+          <span><span className="status-ok">●</span> SYS OK</span>
+          <span>$STAV · EQUITY TEAR SHEET</span>
+          <span className="push">© {new Date().getFullYear()} Stavya Palassery</span>
+        </div>
+      </footer>
     </div>
   )
 }
