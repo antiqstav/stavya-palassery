@@ -30,16 +30,14 @@ export default function ProfileHighlights() {
           <span><b>STACK</b> · SKILLS</span>
           <span>CORE TOOLS</span>
         </div>
-        <div className="skills-body">
+        <dl className="kv skills-kv">
           {SKILL_GROUPS.map((group) => (
-            <div key={group.label} className="skill-group">
-              <h3>{group.label}</h3>
-              <div className="tags">
-                {group.items.map((item) => <span key={item} className="tag">{item}</span>)}
-              </div>
+            <div key={group.label}>
+              <dt>{group.label}</dt>
+              <dd>{group.items.join(', ')}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </div>
   )

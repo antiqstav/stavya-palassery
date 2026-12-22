@@ -20,15 +20,9 @@ export default function FeatureDetail() {
         {feature.ticker && <span className="sym">{feature.ticker}</span>}
       </div>
       <p className="lede">{feature.summary}</p>
-      {(feature.stack || feature.repo) && (
+      {feature.repo && (
         <div className="feature-meta">
-          {feature.stack && (
-            <div className="tags" aria-label="Built with">
-              <span className="label">Stack</span>
-              {feature.stack.map((s) => <span key={s} className="tag">{s}</span>)}
-            </div>
-          )}
-          {feature.repo && <a href={feature.repo} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>}
+          <a href={feature.repo} target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>
         </div>
       )}
       <DemoPanel title={feature.title} ticker={feature.ticker}>

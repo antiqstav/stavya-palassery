@@ -16,8 +16,10 @@ export default function Home() {
           <p className="eyebrow">whoami</p>
           <h1>Stavya Palassery</h1>
           <p className="tagline">
-            <span>USC CS &apos;30</span>
+            <span className="tag-accent">USC CS &apos;30</span>
+            <span className="tag-sep" aria-hidden="true">·</span>
             <span>Business Finance minor</span>
+            <span className="tag-sep" aria-hidden="true">·</span>
             <span className="tag-live"><span className="live-dot" aria-hidden="true" />Summer 2027 internships</span>
           </p>
           <div className="actions hero-links">
@@ -56,7 +58,6 @@ export default function Home() {
               <div><dt>Status</dt><dd className="kv-live">Open to Summer 2027 SWE / Quant internships</dd></div>
               <div><dt>Based</dt><dd>Los Angeles, from Houston</dd></div>
               <div><dt>Certs</dt><dd>AWS, Microsoft Azure, CompTIA Network+</dd></div>
-              <div><dt>Languages</dt><dd>Python, Java, C++, TS, JS, C</dd></div>
             </dl>
           </div>
         </aside>
